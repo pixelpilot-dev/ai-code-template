@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Use to review module boundaries, decomposition, and architectural trade-offs before or during changes.
+description: Review module boundaries, ownership, coupling, and architectural trade-offs.
 ---
 
 # Architecture Review

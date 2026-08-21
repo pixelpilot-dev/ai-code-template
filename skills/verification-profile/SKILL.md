@@ -1,6 +1,6 @@
 ---
 name: verification-profile
-description: Choose the lightest defensible verification before claiming a change is complete, fixed, or safe. Use after code, config, documentation, skill, dependency, React, Vite, Expo, React Native, API, or routing changes to select lint, typecheck, build, smoke, generator, validator, or existing test commands without over-testing by default.
+description: Choose the lightest defensible verification for code, config, documentation, skill, or dependency changes.
 ---
 
 # Verification Profile

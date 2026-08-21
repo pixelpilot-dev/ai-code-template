@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use as the local review quality bar and findings format, while the review process itself follows superpowers review skills.
+description: Apply the local correctness-first review bar and findings format to a diff or bounded code scope.
 ---
 
 # Code Review

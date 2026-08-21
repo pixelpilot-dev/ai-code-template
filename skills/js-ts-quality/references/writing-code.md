@@ -1,5 +1,14 @@
 # Writing JS/TS Code
 
+## Choose The Smallest Honest Shape
+
+- Keep an obvious one-use expression inline when extracting it would hide the flow.
+- Use a named pure function for a non-trivial transformation, calculation, validation rule, or domain decision.
+- Use a factory when construction binds stable dependencies or configuration and callers need one or more configured instances.
+- Do not use a factory merely to group stateless functions; export the functions directly.
+- Use a class only when identity, lifecycle, a stateful resource, or an established repository pattern makes it clearer than functions and closures.
+- Introduce a new layer only when it owns policy, translation, orchestration, or an external boundary. A pass-through file is not a boundary.
+
 ## Function Shape
 
 - Start with the smallest function that has one reason to change.
@@ -7,6 +16,15 @@
 - Prefer returning values over mutating arguments.
 - Keep data mapping separate from I/O, navigation, storage, logging, and rendering side effects.
 - If a function has multiple abstraction levels, split by responsibility, not by arbitrary line count.
+- Keep the main path easy to scan. Extract meaningful concepts, not every few lines.
+
+## Layer Boundaries
+
+- UI, screens, and routes compose behavior and render results; they should not own transport mapping or domain rules.
+- Domain and mapping code should prefer pure functions and explicit inputs.
+- API, storage, navigation, logging, and platform code belong at adapter or runtime boundaries.
+- Keep dependency creation near the composition root. Use a factory only when it makes those dependencies explicit and reusable.
+- Do not move code into `shared`, `utils`, `services`, or a new layer only because it might be reusable someday.
 
 ## TypeScript
 
@@ -45,3 +63,18 @@ Allowed side-effect boundaries:
 - app/bootstrap/provider runtime effects
 
 Inside domain and mapping code, prefer pure functions.
+
+## Error Handling
+
+- Validate and normalize untrusted data at the boundary where it enters.
+- Do not repeat the same defensive checks throughout trusted internal code.
+- Catch an error only to recover, translate it into the layer's contract, add useful context, or perform required cleanup.
+- Do not catch and rethrow the same error, silently swallow it, or return a made-up default.
+- Handle states supported by the actual contract. Do not add branches for imagined future inputs.
+
+## Natural Code
+
+- Prefer ordinary language features and repository conventions over custom mini-frameworks.
+- Use domain names that make the code read like the problem being solved.
+- Avoid ceremonial wrappers, repeated type aliases, configuration objects with one fixed option, and comments that narrate syntax.
+- If the implementation needs a long explanation, first check whether the code or its boundaries can be simpler.

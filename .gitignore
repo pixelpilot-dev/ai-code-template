@@ -24,3 +24,6 @@ dist
 
 # Env
 .env
+
+# Local code intelligence index
+.codegraph/

@@ -1,6 +1,6 @@
 ---
 name: repo-context
-description: Establish lightweight repository context before implementing, reviewing, debugging, or planning work in React, Vite, Expo, and React Native projects that use the personal feature-first architecture. Use for identifying package scripts, routing style, aliases, feature/shared boundaries, generated files, API/data layers, and the right follow-up skills or verification path.
+description: Map scripts, routing, aliases, generated code, and feature boundaries in React, Vite, Expo, or React Native repositories.
 ---
 
 # Repo Context

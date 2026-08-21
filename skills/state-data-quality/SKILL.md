@@ -1,6 +1,6 @@
 ---
 name: state-data-quality
-description: Guide AI behavior for frontend data ownership, state management, forms, cache, server state, client state, derived state, query keys, mutations, invalidation, optimistic updates, adapters, and data mapping in JavaScript, TypeScript, React, and React Native projects.
+description: Clarify ownership of server, client, form, derived, navigation, and persistent state in JS/TS frontends.
 ---
 
 # State Data Quality

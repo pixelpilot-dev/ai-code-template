@@ -1,6 +1,6 @@
 ---
 name: debugging-quality
-description: Guide AI behavior during bug fixing and unexpected behavior investigation. Use when debugging JavaScript, TypeScript, React, React Native, API, state, routing, rendering, build, or integration issues; when a failure is reported; when tests, lint, typecheck, or runtime behavior are failing; or when Codex is tempted to patch without reproducing or isolating root cause.
+description: Trace root causes before fixing bugs or unexpected JS/TS, React, API, build, routing, or state behavior.
 ---
 
 # Debugging Quality

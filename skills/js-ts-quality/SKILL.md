@@ -1,6 +1,6 @@
 ---
 name: js-ts-quality
-description: Guide AI behavior for writing, refactoring, and reviewing JavaScript and TypeScript code. Use when Codex writes JS/TS, React, or React Native code; reviews AI-generated code; performs refactoring; evaluates readability, purity, types, function boundaries, naming, side effects, overengineering, or maintainability.
+description: Write, refactor, or review clear JavaScript and TypeScript without speculative abstraction.
 ---
 
 # JS/TS Quality
@@ -26,6 +26,10 @@ Make AI-written JavaScript and TypeScript look like careful human code: small, c
 - Optimize for readability and correctness before cleverness.
 - Keep functions pure by default; put side effects at explicit boundaries.
 - Prefer direct code over speculative abstractions.
+- Keep related steps together, but split code when one unit mixes responsibilities or abstraction levels.
+- Choose a pure function for calculation, mapping, validation, or a domain rule that does not need identity or lifecycle.
+- Choose a factory only when creation binds real dependencies or configuration, or when multiple configured instances are required.
+- Keep error handling at the boundary that can recover, translate, or add useful context.
 - Write types that express the domain, not types that hide uncertainty.
 - Make invalid states hard to represent when that is local and cheap.
 - Avoid broad refactors while fixing narrow bugs.
@@ -38,9 +42,14 @@ Do not introduce:
 
 - a helper with one call site unless it names a real concept or removes meaningful complexity
 - a generic utility with no clear owner
+- a factory around stateless logic that is clearer as a pure function
+- a pass-through service, use-case, adapter, or hook that adds no policy, translation, or ownership
 - a new state layer for derived or server-owned data
 - `any`, type assertions, or non-null assertions as shortcuts
+- `try/catch` that only rethrows, hides the error, or invents a fallback outside the contract
+- defensive branches for states that cannot enter through the current boundary
 - comments that explain confusing code instead of making the code clearer
+- comments or documentation that narrate obvious syntax
 - large rewrites that are not needed for the current task
 - deletions based only on `knip` output without checking entrypoints and dynamic usage
 - abstractions based only on `jscpd` output without proving shared domain meaning

@@ -1,224 +1,208 @@
 # Personal Codex Workflow
 
-This repository is the source of truth for a personal Codex Desktop setup.
+This repository is the version-controlled source of truth for a personal Codex Desktop development workflow. It keeps global policy small, loads domain guidance only when relevant, and relies on maintained external packages where they are stronger than local instructions.
 
-It contains:
+## Architecture
 
-- a lightweight global [`AGENTS.md`](./AGENTS.md)
-- a small set of custom local skills in [`skills/`](./skills)
-- a small set of custom local agents in [`agents/`](./agents)
-- supporting docs in [`docs/`](./docs)
-- a sync script in [`scripts/sync-codex-links.sh`](./scripts/sync-codex-links.sh)
+The tracked global instruction source is [`config/codex-global-instructions.md`](./config/codex-global-instructions.md).
 
-The goal is to keep the workflow opinionated but small: global routing in `AGENTS.md`, focused custom skills where needed, custom agents for bounded subagent work, and external packages for broader ecosystems.
+The sync script links it to:
 
-## What This Repo Manages
+```text
+config/codex-global-instructions.md
+        ↓
+~/.codex/AGENTS.md
+```
 
-### 1. Global Routing
+There is intentionally no repository-root `AGENTS.md`. A root file would be loaded again as project instructions while working in this repository, duplicating the global context.
 
-[`AGENTS.md`](./AGENTS.md) is intentionally lightweight.
+Responsibilities are separated deliberately:
 
-It defines:
+- global instructions contain stable policy and lightweight routing;
+- local skills contain focused domain procedures;
+- local agents describe bounded autonomous roles;
+- this README owns setup and maintenance;
+- the cheatsheet owns short task-to-tool reminders.
 
-- language rules
-- task routing by work mode
-- engineering guardrails
-- subagent usage rules
-- how local assets and external skill packages should be combined
+## Local Skills
 
-### 2. Custom Local Skills
+The local skill pool is intentionally narrow:
 
-Current local skills:
+- [`architecture-review`](./skills/architecture-review/SKILL.md) — boundaries, ownership, coupling, and architecture trade-offs;
+- [`code-health-tools`](./skills/code-health-tools/SKILL.md) — Knip, jscpd, dead code, unused dependencies, and duplication evidence;
+- [`code-review`](./skills/code-review/SKILL.md) — the local correctness-first review bar and findings format;
+- [`cto-advisor`](./skills/cto-advisor/SKILL.md) — engineering strategy, technical debt, scaling, and leadership decisions;
+- [`debugging-quality`](./skills/debugging-quality/SKILL.md) — root-cause discipline for ordinary bug work;
+- [`js-ts-quality`](./skills/js-ts-quality/SKILL.md) — clear, maintainable JavaScript and TypeScript;
+- [`repo-context`](./skills/repo-context/SKILL.md) — lightweight context for React, Vite, Expo, and React Native repositories;
+- [`state-data-quality`](./skills/state-data-quality/SKILL.md) — explicit ownership of server, client, form, derived, navigation, and persistent state;
+- [`verification-profile`](./skills/verification-profile/SKILL.md) — risk-matched completion checks.
 
-- [`using-superpowers`](./skills/using-superpowers/SKILL.md)
-- [`architecture-review`](./skills/architecture-review/SKILL.md)
-- [`security-review`](./skills/security-review/SKILL.md)
-- [`clean-code-review`](./skills/clean-code-review/SKILL.md)
-- [`code-review`](./skills/code-review/SKILL.md)
-- [`cto-advisor`](./skills/cto-advisor/SKILL.md)
+Detailed procedures belong inside these skills, not in the global instruction file.
 
-These cover the parts of the workflow that are specific to this setup:
+## Local Agents
 
-- local routing discipline
-- architecture analysis
-- security review
-- code cleanliness
-- local code review quality bar
-- CTO / leadership guidance
-
-### 3. Custom Local Agents
-
-Current local agents:
+Local agents are used only for explicitly requested or independently bounded work:
 
 - [`code-reviewer`](./agents/code-reviewer.md)
 - [`architect-review`](./agents/architect-review.md)
-- [`security-auditor`](./agents/security-auditor.md)
 - [`documentation-expert`](./agents/documentation-expert.md)
 - [`api-documenter`](./agents/api-documenter.md)
 
-These are intended for bounded autonomous work through subagents, not for general-purpose orchestration.
+They are execution roles, not default orchestration layers. Routine work stays inline.
 
-### 4. Supporting Docs
+## External Skill Packages
 
-- [`docs/codex-skill-cheatsheet.md`](./docs/codex-skill-cheatsheet.md) — quick prompting cheatsheet for common workflows
+This workflow deliberately reuses maintained external capabilities:
 
-## External Dependencies
+- **Superpowers** for brainstorming, planning, systematic debugging, review process, and execution workflows when the task genuinely needs them;
+- **Vercel skills** for React, Next.js, composition, transitions, React Native, and UI guidance;
+- **TanStack skills** for Query, Router, Start, and their integrations;
+- **Codex Security** for explicit security scans, validation, remediation, tracking, and vulnerability write-ups.
 
-This setup is intentionally not self-contained. It relies on external skill ecosystems and MCP servers.
+Use one process skill and one domain skill by default. Add another only when the task crosses a distinct concern. In particular:
 
-## Installing External Skill Packages
+- brainstorming is for materially open behavior or design decisions;
+- writing plans is for multi-step work where a plan reduces risk;
+- systematic debugging is for complex or initially unexplained failures;
+- `verification-profile` owns normal verification selection.
 
-This repo assumes two external layers are available in the local Codex setup:
+The frontend packages can be installed or refreshed with the package commands appropriate to the local Codex setup. This repository does not vendor them.
 
-- `superpowers` for process workflows
-- Vercel skill packages for React / Next.js / UI work
+## Development Tool Policy
 
-### Install Superpowers
+| Layer | Default use |
+| --- | --- |
+| Local shell and Codex app tools | Core repository work |
+| CodeGraph | Structural discovery in already indexed repositories |
+| Context7 | Current external-library docs when installed skills are insufficient |
+| Browser tooling | Official web docs and UI inspection |
+| Todoist, Canva, Sites, office artifacts | Only when explicitly requested |
+| Deployment tools | Only for explicit deployment or project-management work |
+| Full security scans | Only for an explicit security task or high-risk review scope |
 
-Superpowers should be installed into `~/.codex/superpowers` and exposed through native skill discovery in `~/.agents/skills/`.
+Secrets and personal connection settings stay in the live Codex configuration, never in this repository. Prefer OAuth or secret environment variables over command arguments when an MCP server supports them.
 
-```bash
-git clone https://github.com/obra/superpowers.git ~/.codex/superpowers
-mkdir -p ~/.agents/skills
-ln -s ~/.codex/superpowers/skills ~/.agents/skills/superpowers
-```
+## CodeGraph
 
-Then restart Codex and verify:
+[CodeGraph](https://github.com/colbymchenry/codegraph) provides a local code knowledge graph and a focused MCP exploration tool.
 
-```bash
-ls -la ~/.agents/skills/superpowers
-```
+### Install and connect to Codex
 
-### Install Vercel Skills
-
-The frontend layer in this workflow relies on the Vercel agent skill package.
-
-```bash
-npx skills add vercel-labs/agent-skills
-```
-
-This installs skill folders into `~/.agents/skills/`, including packages such as:
-
-- `vercel-react-best-practices`
-- `vercel-composition-patterns`
-- `vercel-react-view-transitions`
-- `web-design-guidelines`
-- `deploy-to-vercel`
-- `vercel-cli-with-tokens`
-
-After installation, restart Codex and verify:
+Install the CLI using one of the official methods:
 
 ```bash
-ls -la ~/.agents/skills
+npm install -g @colbymchenry/codegraph
 ```
 
-### Superpowers
+Then connect it to Codex:
 
-Superpowers is used as the primary process layer for:
+```bash
+codegraph install
+```
 
-- brainstorming
-- planning
-- review process
-- review feedback handling
-- verification
+The installer may replace `~/.codex/AGENTS.md` with a regular file. Run this repository's sync afterward to restore the tracked symlink:
 
-This repo does **not** replace those process skills when Superpowers already provides a stronger workflow.
+```bash
+bash ./scripts/sync-codex-links.sh
+```
 
-### Vercel Skills
+### Initialize code projects
 
-Vercel skill packages installed in `~/.agents/skills/` are treated as the frontend source of truth for React / Next.js / UI implementation and review.
+Index each code repository explicitly:
 
-In practice, React-related work should prefer:
+```bash
+cd /path/to/project
+codegraph init
+```
 
-- `vercel-react-best-practices`
-- `vercel-composition-patterns`
-- `vercel-react-view-transitions`
-- `web-design-guidelines` when the task includes UI/accessibility/design review
+This creates a local `.codegraph/` index. CodeGraph watches source changes and incrementally updates the index while its MCP server is active; routine manual syncing is unnecessary.
 
-Vercel is used here as an additional toolset, especially for React and UI best practices.
+Useful maintenance commands:
 
-### MCP Servers
+```bash
+codegraph status
+codegraph upgrade --check
+codegraph upgrade
+```
 
-This workflow expects MCP servers to be available in Codex, especially:
+### Discovery rule
 
-- `context7` for up-to-date library and framework docs
-- `todoist` when explicitly requested
-- any additional local/project-specific MCP servers you have configured
+When `.codegraph/` exists:
 
-## Review Model
+- use CodeGraph for architecture, call flows, ownership, symbol relationships, and impact analysis;
+- use `rg` for exact strings, config keys, documentation, filenames, and small local lookups;
+- do not repeat CodeGraph results with grep or file reads unless the result is stale or visibly incomplete.
 
-Code review is intentionally split into two layers:
+When `.codegraph/` is absent, use normal repository discovery. Indexing remains an explicit user decision.
 
-- **process** comes from Superpowers:
-  - `superpowers:requesting-code-review`
-  - `superpowers:receiving-code-review`
-- **reviewer** stays local:
-  - [`agents/code-reviewer.md`](./agents/code-reviewer.md)
+## Syncing Into Codex
 
-This means:
+Preview changes:
 
-- the review workflow is inherited from Superpowers
-- the actual review voice and findings style come from the local reviewer
-- [`skills/code-review/SKILL.md`](./skills/code-review/SKILL.md) acts as the local review quality bar
+```bash
+bash ./scripts/sync-codex-links.sh --dry-run
+```
+
+Apply repository-managed links:
+
+```bash
+bash ./scripts/sync-codex-links.sh
+```
+
+Check for drift without changing anything:
+
+```bash
+bash ./scripts/sync-codex-links.sh --check
+```
+
+The script manages:
+
+- `config/codex-global-instructions.md` → `~/.codex/AGENTS.md`;
+- each local skill → `~/.codex/skills/<name>`;
+- each local agent → `~/.codex/agents/<name>.md`.
+
+Conflicting live paths are backed up under `~/.codex/backups/`. Stale symlinks previously managed by this repository are removed during normal sync and reported by `--check`.
+
+Restart Codex or open a new task after applying changes.
 
 ## Repository Layout
 
 ```text
 .
-├── AGENTS.md
-├── README.md
+├── config/
+│   └── codex-global-instructions.md
 ├── agents/
 │   ├── api-documenter.md
 │   ├── architect-review.md
 │   ├── code-reviewer.md
-│   ├── documentation-expert.md
-│   └── security-auditor.md
+│   └── documentation-expert.md
 ├── docs/
-│   └── codex-skill-cheatsheet.md
+│   ├── codex-skill-cheatsheet.md
+│   └── superpowers/
+│       ├── plans/
+│       └── specs/
 ├── scripts/
 │   └── sync-codex-links.sh
 └── skills/
     ├── architecture-review/
-    ├── clean-code-review/
+    ├── code-health-tools/
     ├── code-review/
     ├── cto-advisor/
-    ├── security-review/
-    └── using-superpowers/
+    ├── debugging-quality/
+    ├── js-ts-quality/
+    ├── repo-context/
+    ├── state-data-quality/
+    └── verification-profile/
 ```
 
-## Syncing Into Codex
+## Maintenance Rules
 
-This repo is intended to stay under git while Codex consumes it through symlinks.
-
-Use:
-
-```bash
-bash ./scripts/sync-codex-links.sh --dry-run
-bash ./scripts/sync-codex-links.sh
-```
-
-The script:
-
-- links [`AGENTS.md`](./AGENTS.md) into `~/.codex/AGENTS.md`
-- links local skills from [`skills/`](./skills) into `~/.codex/skills/`
-- links local agents from [`agents/`](./agents) into `~/.codex/agents/`
-- backs up conflicting existing paths under `~/.codex/backups/...`
-- removes stale repo-managed symlinks
-
-After syncing, open a new Codex chat or restart Codex so changes are picked up reliably.
-
-## Workflow Philosophy
-
-This setup is intentionally hybrid:
-
-- keep global instructions short
-- keep custom local skills small and specific
-- use subagents only for bounded autonomous tasks
-- lean on external skill packages when they are clearly better maintained
-- avoid duplicating process skills that Superpowers already handles well
-
-## Notes
-
-- React-specific implementation guidance is no longer maintained locally in this repo.
-- Architecture, security, code cleanliness, review style, and CTO-level guidance remain local on purpose.
-- Todoist is optional and should only be used when explicitly requested.
+- Keep global routing concise and stable.
+- Put detailed execution guidance in the owning skill.
+- Prefer maintained external packages over local duplicates.
+- Prefer direct code, pure functions, and explicit boundaries; introduce factories or layers only when they own real construction or policy.
+- Keep skill descriptions short because discovery metadata is loaded more often than skill bodies.
+- Do not add a root `AGENTS.md` to this repository.
+- Run skill validation, shell syntax checks, stale-reference scans, and `git diff --check` after workflow changes.
+- Do not commit secrets, MCP credentials, `.codegraph/`, or personal live configuration.

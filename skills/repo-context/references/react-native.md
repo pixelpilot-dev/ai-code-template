@@ -44,4 +44,4 @@ Inspect `package.json` first, then prefer these patterns:
 
 - Use `vercel-react-native-skills` for Expo/React Native components, navigation, lists, animations, native modules, or mobile performance.
 - Use `tanstack-query-best-practices` for queries, mutations, invalidation, and cache behavior.
-- Use `security-review` when touching auth, Firebase, secure storage, app config secrets, uploads, health permissions, or local persistence.
+- Apply local auth, secret, storage, upload, and permission guardrails during implementation; use the matching installed `codex-security` skill for an explicit security audit.

@@ -1,6 +1,6 @@
 ---
 name: code-health-tools
-description: Use when working on JavaScript or TypeScript code health tasks involving Knip, jscpd, dry refactoring, dead code, unused files, unused exports, unused dependencies, copy-paste detection, duplication cleanup, broad cleanup reviews, or refactors driven by tool output.
+description: Investigate JS/TS dead code, unused dependencies or exports, and duplication with Knip or jscpd.
 ---
 
 # Code Health Tools

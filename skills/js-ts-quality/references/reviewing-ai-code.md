@@ -12,8 +12,12 @@
 ## AI-Specific Smells
 
 - New abstractions with no current consumer.
+- Pass-through services, hooks, use-cases, or adapters that add no ownership or policy.
+- Factories that bind no dependency or configuration and create no meaningful instance.
 - Overly generic names: `handleData`, `processItems`, `commonUtils`, `manager`, `service` without a domain noun.
 - Defensive code for states that cannot happen locally.
+- Repeated validation and error handling after data has already crossed a trusted boundary.
+- A large function that mixes layers, or the opposite: a simple flow fragmented across many tiny helpers.
 - Type assertions that paper over incompatible data.
 - Comments that narrate every line.
 - Silent behavior changes hidden inside formatting or cleanup.

@@ -1,6 +1,6 @@
 ---
 name: cto-advisor
-description: Use for technology leadership, engineering strategy, tech debt prioritization, team scaling, and decision framing.
+description: Frame engineering strategy, technology choices, technical debt, team scaling, and leadership decisions.
 ---
 
 # CTO Advisor

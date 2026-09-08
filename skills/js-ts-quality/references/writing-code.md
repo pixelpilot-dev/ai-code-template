@@ -4,7 +4,7 @@
 
 - Keep an obvious one-use expression inline when extracting it would hide the flow.
 - Use a named pure function for a non-trivial transformation, calculation, validation rule, or domain decision.
-- Use a factory when construction binds stable dependencies or configuration and callers need one or more configured instances.
+- Use a factory when construction binds stable dependencies or configuration and callers need configured instances. If that need is plausible but not current, mention the factory only as an alternative with its concrete trigger; keep the implementation direct.
 - Do not use a factory merely to group stateless functions; export the functions directly.
 - Use a class only when identity, lifecycle, a stateful resource, or an established repository pattern makes it clearer than functions and closures.
 - Introduce a new layer only when it owns policy, translation, orchestration, or an external boundary. A pass-through file is not a boundary.
@@ -37,12 +37,22 @@
 
 ## Readability
 
+- For a non-trivial flow, describe it in plain language before implementation. Keep the code in the same conceptual order: input, guards, main operation, result.
 - Use names that explain domain intent, not implementation mechanics.
 - Keep conditions positive when possible.
 - Replace nested branching with early returns when it improves scanning.
 - Prefer simple arrays/maps/reducers only when the transformation remains obvious.
 - Avoid chaining so much logic that intermediate intent disappears.
-- Keep comments for non-obvious constraints, business rules, or external quirks.
+- Prefer named intermediate values when they make intent visible.
+- Keep one operation together unless an extracted function names a real concept or responsibility.
+- Keep comments for non-obvious constraints, business rules, external quirks, or the reason an essential guard exists.
+
+## Preserve Essential Complexity
+
+- Simplify how a guarantee is expressed, not the guarantee itself.
+- Before removing a queue, lock, revision check, abort signal, or similar coordination mechanism, identify the overlap or lifecycle transition it prevents.
+- Remove such a mechanism only when the current contract makes that case impossible or the replacement preserves the same behavior more clearly.
+- If essential complexity remains, make the invariant visible through naming, structure, or one concise why-comment.
 
 ## React And React Native
 

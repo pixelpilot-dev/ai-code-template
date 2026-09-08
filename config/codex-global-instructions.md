@@ -16,6 +16,8 @@
 - Do not force implementation workflow onto review, documentation, analysis, or leadership tasks.
 - Write code only after the approach is clear enough.
 - Prefer direct, natural code. Remove accidental complexity before adding helpers, layers, factories, or patterns.
+- Write the simplest correct implementation that preserves existing contracts, lifecycle, concurrency, and failure behavior.
+- For non-trivial code changes, explain the intended flow in plain language first and keep the implementation readable in the same order.
 
 ## Discovery
 

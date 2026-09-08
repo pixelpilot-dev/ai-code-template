@@ -18,14 +18,14 @@ Make AI-written JavaScript and TypeScript look like careful human code: small, c
    - `references/reviewing-ai-code.md` when reviewing a diff or AI-generated code.
 3. Use `code-health-tools` when the work is driven by `knip`, `jscpd`, dead code, unused exports, unused dependencies, or duplication cleanup.
 4. Prefer existing local patterns, naming, helpers, and data boundaries over a new personal style.
-5. Keep the change smaller than the surrounding problem unless the user explicitly asks for broader cleanup.
-6. Use `verification-profile` before claiming the work is complete.
+5. For non-trivial changes, explain the main flow in plain language before coding; make the implementation follow that order.
+6. Keep the change smaller than the surrounding problem unless the user explicitly asks for broader cleanup.
+7. Use `verification-profile` before claiming the work is complete.
 
 ## Default Behavior
 
-- Optimize for readability and correctness before cleverness.
+- Prefer the simplest correct direct code; do not trade away contracts, lifecycle, concurrency, or failure behavior to shorten it.
 - Keep functions pure by default; put side effects at explicit boundaries.
-- Prefer direct code over speculative abstractions.
 - Keep related steps together, but split code when one unit mixes responsibilities or abstraction levels.
 - Choose a pure function for calculation, mapping, validation, or a domain rule that does not need identity or lifecycle.
 - Choose a factory only when creation binds real dependencies or configuration, or when multiple configured instances are required.

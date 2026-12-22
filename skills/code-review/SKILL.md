@@ -29,9 +29,10 @@ description: Apply the local correctness-first review bar and findings format to
 
 1. Define the review scope first: diff, specific files, or an entire module.
 2. Prioritize checks in this order: correctness, regressions, security, tests, maintainability.
-3. Make findings concrete: what breaks, where the risk is, and how to fix it.
-4. Keep the summary short and place it after the findings.
-5. If there are no clear issues, say so explicitly and mention residual risks.
+3. Trace the changed flow from its caller. Flag readability issues when they obscure a decision, duplicate a rule that can drift, or hide an important side effect. Keep style preferences out of correctness findings.
+4. Make findings concrete. State what breaks, where the risk is, and how to fix it.
+5. Keep the summary short and place it after the findings.
+6. If there are no clear issues, say so explicitly and mention residual risks.
 
 ## Findings format
 

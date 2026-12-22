@@ -12,10 +12,11 @@ Verify the actual risk introduced by the change, not every possible risk in the 
 ## Workflow
 
 1. Inspect `package.json` scripts and any repo-specific docs before choosing commands.
-2. Match the touched files to the smallest useful verification profile below.
-3. Run the command from the repo root.
-4. If the ideal command is unavailable or too expensive, choose the closest available command and state the residual risk.
-5. Do not create new tests by default. Run existing tests only when they already cover the touched behavior or the user asked for tests.
+2. For implementation work, finish the readability pass on the changed flow before final checks. Compare it with the intended behavior, including failure, cancellation, and cleanup where applicable. Keep this pass local and lightweight.
+3. Match the touched files to the smallest useful verification profile below.
+4. Run the command from the repo root. If you simplify further, rerun the affected checks on the final code.
+5. If the ideal command is unavailable or too expensive, choose the closest available command and state the residual risk.
+6. Do not create new tests by default. Run existing tests only when they already cover the touched behavior or the user asked for tests.
 
 ## Risk Tiers
 

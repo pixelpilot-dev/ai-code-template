@@ -7,7 +7,7 @@ description: Write, refactor, or review clear JavaScript and TypeScript without 
 
 ## Goal
 
-Make AI-written JavaScript and TypeScript look like careful human code: small, clear, typed, locally coherent, and boring in the right places.
+Make the main flow readable from top to bottom. A reader should be able to explain each decision and its effects without tracing unrelated implementation details.
 
 ## Workflow
 
@@ -19,8 +19,17 @@ Make AI-written JavaScript and TypeScript look like careful human code: small, c
 3. Use `code-health-tools` when the work is driven by `knip`, `jscpd`, dead code, unused exports, unused dependencies, or duplication cleanup.
 4. Prefer existing local patterns, naming, helpers, and data boundaries over a new personal style.
 5. For non-trivial changes, explain the main flow in plain language before coding; make the implementation follow that order.
-6. Keep the change smaller than the surrounding problem unless the user explicitly asks for broader cleanup.
-7. Use `verification-profile` before claiming the work is complete.
+6. Apply the readability pass below to the affected flow, including bug fixes and incremental changes. Keep unrelated cleanup out of scope.
+7. Use `verification-profile` on the final version.
+
+## Readability Pass
+
+- Read the caller and the changed function together. Put inputs and guards first, then the main action and result. Use early returns to flatten branches while preserving required side effects and cleanup.
+- Name a compound decision in domain terms when the rule is hard to infer. Extract repeated property access into well-named locals close to use when the value is stable. Preserve live reads across asynchronous boundaries.
+- Keep an obvious expression inline. Use a named predicate for a shared business rule and a focused function for a distinct operation. Keep related state updates and cleanup with the code that owns that state.
+- Let React hooks coordinate lifecycle and UI actions. Move independent rules and transport details out of the hook when they obscure the flow. Reuse existing modules and keep related steps together.
+- Remove redundant wrappers, type noise, and memoization that serves no consumer. Check callback identity, subscriptions, and effect dependencies first.
+- Stop when the flow is clear. Avoid splitting files or extracting helpers just to reduce line counts.
 
 ## Default Behavior
 

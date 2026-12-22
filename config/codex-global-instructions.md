@@ -15,9 +15,9 @@
 - Read the repository and follow its established patterns before making assumptions.
 - Do not force implementation workflow onto review, documentation, analysis, or leadership tasks.
 - Write code only after the approach is clear enough.
-- Prefer direct, natural code. Remove accidental complexity before adding helpers, layers, factories, or patterns.
-- Write the simplest correct implementation that preserves existing contracts, lifecycle, concurrency, and failure behavior.
-- For non-trivial code changes, explain the intended flow in plain language first and keep the implementation readable in the same order.
+- Write the simplest correct implementation that preserves existing contracts, lifecycle, concurrency, and failure behavior. Judge simplicity by how easily a reader can follow the change. Keep the scope focused even when a small local refactor improves the result.
+- For non-trivial code changes, explain the intended flow in plain language first. Write it in that order, using meaningful local names and early returns to keep the main path easy to follow.
+- Give each function one clear responsibility. Keep business rules separate from UI and infrastructure details. Add helpers, layers, or factories only when they remove real complexity.
 
 ## Discovery
 
@@ -60,6 +60,7 @@ When `.codegraph/` is absent, use normal repository discovery. Do not initialize
 
 ## Verification and Tests
 
+- After every code change, reread the affected flow from the caller's perspective before running final checks. Simplify confusing names, nested branches, repeated decisions, and unnecessary indirection within scope. Apply this pass to small fixes too.
 - Match verification to the actual risk: lint, typecheck, build, targeted smoke check, existing test, or instruction validator.
 - Base completion claims on fresh command output.
 - Do not add new tests by default.
